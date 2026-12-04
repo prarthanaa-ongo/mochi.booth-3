@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mochi Booth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Gaegu:wght@400;700&display=swap">
+<style>
+:root{--bg:#faf7f4;--card:#fff;--line:#e8ded6;--blush:#f1ded9;--ink:#4a3f39;--soft:#8d7f76}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 14px Gaegu,"Comic Sans MS",cursive;text-align:center;padding:32px 16px 48px}
+h1{font:400 clamp(34px,6vw,48px) "Dancing Script",cursive;margin:0;letter-spacing:.02em}
+p{margin:4px 0 20px;color:var(--soft)}
+h2{font:500 20px "Dancing Script",cursive;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:12px 0}
+button,.btn{font:400 13px Gaegu,"Comic Sans MS",cursive;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blush);border-color:var(--blush)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,460px) 250px;gap:32px;justify-content:center;align-items:start}
+aside{text-align:left;display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel .row{justify-content:flex-start;margin:0}
+.swatch{width:30px;height:30px;padding:0;background:var(--c)}
+.swatch[aria-pressed=true]{background:var(--c);outline:1px solid var(--ink);outline-offset:3px}
+.poses{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+figure{margin:0;text-align:center;font-size:12px;border:1px solid var(--line);border-radius:12px;padding:6px}
+figure svg{width:100%;max-width:80px}
+.machine{background:var(--card);border:1px solid var(--line);border-radius:230px 230px 24px 24px;padding:56px 22px 20px;box-shadow:0 20px 50px #4a3f3912}
+.screen{position:relative;aspect-ratio:4/3;background:#3d3430;border-radius:14px;overflow:hidden;color:#fff;display:grid;place-items:center}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#msg{padding:20px;position:relative}
+#count{position:absolute;inset:0;display:grid;place-items:center;font:400 120px "Dancing Script",cursive;text-shadow:0 2px 16px #0008}
+#progress,#hint{position:absolute;background:#ffffffe6;color:var(--ink);border-radius:99px;padding:3px 12px}
+#progress{top:10px;right:10px}#hint{bottom:10px;white-space:nowrap}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:flash .5s}@keyframes flash{from{opacity:1}}
+#start{background:var(--ink);border-color:var(--ink);color:#fff;font-size:15px;padding:11px 38px}
+.slot{height:10px;margin:18px 30px 0;background:#3d3430;border-radius:99px}
+.chute{overflow:hidden;margin-top:-5px;padding:0 20px}
+#print{display:block;margin:0 auto 18px;max-width:100%;height:auto;box-shadow:0 8px 24px #4a3f3926}
+#print.out{animation:eject 3.2s cubic-bezier(.3,.1,.3,1) both}
+@keyframes eject{from{transform:translateY(-100%)}}
+@media(max-width:780px){.wrap{grid-template-columns:minmax(0,460px)}}
+@media(prefers-reduced-motion:reduce){#print.out{animation:none}}
+
+:root{--bg:#fffbee;--card:#fffdf8;--line:#a98468;--blush:#ffd0da;--ink:#6d4c41;--soft:#9a7a68;--brown:#b08c6f;--pink:#ffc8d5}
+body{font-size:17px;font-weight:400;padding-top:0;background:radial-gradient(#ead9b8 1px,transparent 1.5px) 0 0/12px 12px,var(--bg)}
+button,.btn{font-size:16px;border-width:2px;transition:transform .15s}
+button:hover:enabled,.btn:hover{transform:translateY(-2px) rotate(-2deg)}
+.roof{margin:0 -16px 26px;height:52px;background:radial-gradient(circle at 24px 28px,var(--brown) 24px,transparent 25px) 0 0/48px 52px repeat-x,linear-gradient(var(--brown) 28px,transparent 28px)}
+.sign{position:relative;max-width:520px;margin:0 auto 6px;background:var(--pink);border:2px solid var(--ink);border-radius:60px 60px 8px 8px;padding:8px 10px 14px}
+.sign::after{content:"";position:absolute;left:-2px;right:-2px;top:100%;height:22px;background:repeating-linear-gradient(90deg,#fff 0 14px,var(--pink) 14px 28px);-webkit-mask:radial-gradient(circle at 14px 8px,#000 14px,transparent 15px) 0 0/28px 100%,linear-gradient(#000 8px,transparent 8px);mask:radial-gradient(circle at 14px 8px,#000 14px,transparent 15px) 0 0/28px 100%,linear-gradient(#000 8px,transparent 8px)}
+.sign h1{color:#9c5c6c}
+.tag{margin:36px 0 12px}
+.machine{background:var(--brown);border:2px solid var(--ink);border-radius:120px 120px 18px 18px;position:relative;margin-top:44px}
+.screen{border:8px solid var(--pink);outline:2px solid var(--ink)}
+.panel{border:2px solid var(--line)}
+figure{padding:0}figure button{width:100%;height:100%;border:0;border-radius:10px;padding:6px;box-shadow:none;font-size:14px}
+#ghost{position:absolute;inset:4% 0 0;display:flex;justify-content:center;opacity:.35;pointer-events:none}
+#ghost svg{height:100%;stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 2px #000)}
+#ghost ellipse{fill:#fff}
+.mascot{position:absolute;top:-46px;left:50%;margin-left:-45px;width:90px;animation:bob 2.4s ease-in-out infinite}
+.deco{position:fixed;bottom:-40px;font-size:24px;color:#e89aae;pointer-events:none;animation:rise linear infinite}
+.sign span{display:inline-block;color:#9c5c6c;font-size:24px;animation:twinkle 1.6s ease-in-out infinite}
+#count:not(:empty){animation:pop 1s infinite}
+#print.out{animation:eject 3.2s cubic-bezier(.3,.1,.3,1) both,sway 2s ease-in-out 3.2s 2}
+@keyframes bob{50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(180deg)}}
+@keyframes twinkle{50%{transform:scale(.5) rotate(45deg)}}
+@keyframes pop{from{transform:scale(1.35)}35%{transform:scale(1)}}
+@keyframes sway{25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.deco{display:none}}
+</style></head><body>
+<div class="roof"></div><div class="sign"><span>✦</span><h1 style="display:inline-block;margin:0 14px">Mochi Booth</h1><span>✦</span></div>
+<p class="tag">☕ one sweet pose at a time ♡</p>
+<div class="row" id="layouts" role="group" aria-label="Layout">
+<button data-v="1" aria-pressed="true">Single · 1 photo</button><button data-v="2">Double · 2 photos</button><button data-v="3">Triple · 3 photos</button></div>
+
+<div class="wrap"><div>
+<main class="machine">
+ <svg class="mascot" viewBox="0 0 90 56" aria-hidden="true" fill="#fff" stroke="#6d4c41" stroke-width="2" stroke-linejoin="round"><path d="M10 54Q8 28 22 20L24 4L38 15H52L66 4L68 20Q82 28 80 54Z"/><path fill="none" d="M30 33q4-4 8 0M52 33q4-4 8 0M40 40q2.500 4 5 0q2.500 4 5 0"/><g fill="#ffc8d5" stroke="none"><circle cx="24" cy="41" r="5"/><circle cx="66" cy="41" r="5"/></g></svg>
+ <div class="screen">
+  <div id="msg">Press Start and allow camera access</div>
+  <video id="video" autoplay muted playsinline></video>
+  <div id="ghost"></div><div id="count" aria-live="assertive"></div><div id="progress" hidden></div><div id="hint" hidden></div><div id="flash"></div>
+ </div>
+ <div class="row"><button id="start">Start</button></div>
+ <div class="row"><label class="btn" for="files">Use my own photos</label><input id="files" type="file" accept="image/*" multiple hidden></div>
+ <div class="slot"></div>
+</main>
+<div class="chute"><canvas id="print" hidden></canvas></div>
+<div class="row" id="after" hidden><button id="save">Download photo</button><button id="again">Start over</button></div>
+</div>
+<aside>
+ <section class="panel"><h2>Strip colour</h2><div class="row" id="colors"></div></section>
+ <section class="panel"><h2>Filter</h2><div class="row" id="filters">
+<button data-v="none" aria-pressed="true">Natural</button><button data-v="soft">Soft blush</button><button data-v="mono">Black &amp; white</button><button data-v="sepia">Warm film</button></div></section>
+ <section class="panel"><h2>Pose ideas</h2><div class="row" style="margin-bottom:10px"><button id="guide" aria-pressed="true">Pose guide on frame</button></div><div class="poses" id="poses"></div></section>
+</aside></div>
+<script>
+const $=id=>document.getElementById(id), video=$('video'), print=$('print');
+const state={layouts:'1',colors:'#ffd0da',filters:'none'};
+let shots=[], busy=false, stream=null;
+const W=480, H=360;
+[['Strawberry milk','#ffd0da'],['Cream','#fff3d6'],['White','#ffffff'],['Matcha','#dce8c8'],['Sky','#d6e9f5'],['Cocoa','#8a6654']].forEach(([n,c],i)=>{
+ const b=document.createElement('button');b.className='swatch';b.dataset.v=c;b.style.setProperty('--c',c);b.title=n;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',!i);$('colors').append(b)});
+const hand=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="#f1ded9"/>`;
+const POSES=[
+['Chin in hands',0,hand(29,54)+hand(51,54)+'<path d="M27 62L22 80M53 62L58 80"/>'],
+['Peace by the eye',0,hand(59,40)+'<path d="M56 32L53 18M62 32L67 19M61 49L68 80"/>'],
+['Hand on cheek',10,hand(57,45)+'<path d="M59 54L66 80"/>'],
+['Blow a kiss',-6,hand(40,58)+'<path d="M40 67V80M58 22c-6-9 6-12 6-3 0-9 12-6 6 3l-6 7z"/>'],
+['Over the shoulder',-14,'<path d="M14 80Q26 54 62 62"/>'],
+['Half face cover',0,hand(31,36)+hand(31,48)+'<path d="M28 56L20 80"/>']];
+const sketch=([n,t,extra])=>`<svg viewBox="0 0 80 80" fill="none" stroke="#6d4c41" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 80Q18 60 40 60T68 80"/><g transform="rotate(${t} 40 40)"><circle cx="40" cy="34" r="19"/><path d="M21 34Q23 12 40 15Q57 12 59 34M33 35q2 2 4 0M43 35q2 2 4 0M36 44q4 3 8 0"/></g>${extra}</svg>`;
+$('poses').innerHTML=POSES.map(p=>`<figure><button aria-pressed="false">${sketch(p)}<br>${p[0]}</button></figure>`).join('');
+let pose=0;
+function guide(i){pose=i;$('ghost').innerHTML=sketch(POSES[i]);[...$('poses').querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+$('poses').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)guide([...$('poses').querySelectorAll('button')].indexOf(b))};
+$('guide').onclick=()=>{const on=$('ghost').hidden;$('ghost').hidden=!on;$('guide').setAttribute('aria-pressed',on)};
+guide(0);
+for(let i=0;i<14;i++){const d=document.createElement('i');d.className='deco';d.textContent=['♡','✦','☆','♥'][i%4];d.setAttribute('aria-hidden','true');d.style.cssText=`left:${i*7+2}%;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s`;document.body.append(d)}
+for(const id in state)$(id).onclick=e=>{
+ const b=e.target.closest('button');if(!b||busy)return;
+ state[id]=b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(id==='layouts')reset(); else if(!print.hidden)render();
+};
+const need=()=>+state.layouts;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function reset(){shots=[];print.hidden=$('after').hidden=true;$('start').textContent='Start'}
+function lock(v){busy=v;document.querySelectorAll('button,#files').forEach(b=>b.disabled=v)}
+function grab(src,sw,sh,mirror){
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const s=Math.max(W/sw,H/sh),w=sw*s,h=sh*s;
+ if(mirror){x.translate(W,0);x.scale(-1,1)}
+ x.drawImage(src,(W-w)/2,(H-h)/2,w,h);return c;
+}
+// pixel filters, so they also work in Safari
+function filtered(c){
+ const f=state.filters;if(f==='none')return c;
+ const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.drawImage(c,0,0);
+ const img=x.getImageData(0,0,W,H),d=img.data;
+ for(let i=0;i<d.length;i+=4){
+  const r=d[i],g=d[i+1],b=d[i+2],l=.3*r+.59*g+.11*b;
+  if(f==='mono')d[i]=d[i+1]=d[i+2]=(l-128)*1.1+132;
+  else if(f==='sepia'){d[i]=l*1.07+25;d[i+1]=l*.95+15;d[i+2]=l*.75+12}
+  else{d[i]=r*.88+42;d[i+1]=g*.86+34;d[i+2]=b*.86+40}
+ }
+ x.putImageData(img,0,0);return o;
+}
+function render(){
+ const n=need(),P=28,G=20;
+ print.width=P*2+W;print.height=P+n*(H+G)+80;
+ const x=print.getContext('2d');
+ x.fillStyle=state.colors;x.fillRect(0,0,print.width,print.height);
+ shots.forEach((s,i)=>x.drawImage(filtered(s),P,P+i*(H+G)));
+ const d=new Date(),two=n=>String(n).padStart(2,'0');
+ x.textAlign='center';x.fillStyle=state.colors==='#8a6654'?'#fff3d6':'#6d4c41';
+ x.font='400 30px Gaegu, cursive';
+ x.fillText(`${two(d.getDate())} . ${two(d.getMonth()+1)} . ${d.getFullYear()}`,print.width/2,print.height-34);
+ print.style.width=(n===1?300:230)+'px';
+}
+async function eject(){
+ await document.fonts.ready;render();
+ print.hidden=false;print.classList.remove('out');void print.offsetWidth;print.classList.add('out');
+ $('after').hidden=false;$('start').textContent='Take again';
+ print.parentElement.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function camera(){
+ if(stream&&stream.active)return true;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:960},facingMode:'user'}});
+  video.srcObject=stream;await video.play();$('msg').textContent='';return true;
+ }catch(e){
+  $('msg').textContent='The camera could not start. Allow camera access in your browser and press Start again, or use your own photos.';return false;
+ }
+}
+$('start').onclick=async()=>{
+ if(busy)return;lock(true);reset();
+ if(await camera()){
+  scrollTo({top:document.querySelector('.machine').offsetTop-10,behavior:'smooth'});
+  const n=need(),first=pose;$('progress').hidden=false;
+  for(let i=0;i<n;i++){
+   $('progress').textContent=`Photo ${i+1} of ${n}`;
+   guide((first+i)%POSES.length);$('hint').hidden=false;$('hint').textContent='Try: '+POSES[pose][0];
+   for(let t=3;t>0;t--){$('count').textContent=t;await wait(1000)}
+   $('count').textContent='';
+   shots.push(grab(video,video.videoWidth,video.videoHeight,true));
+   $('flash').classList.remove('on');void $('flash').offsetWidth;$('flash').classList.add('on');
+   await wait(800);
+  }
+  $('progress').hidden=$('hint').hidden=true;await eject();
+ }
+ lock(false);
+};
+$('files').onchange=async e=>{
+ const list=[...e.target.files];e.target.value='';if(!list.length)return;
+ lock(true);reset();
+ try{
+  const imgs=await Promise.all(list.slice(0,need()).map(f=>createImageBitmap(f)));
+  for(let i=0;i<need();i++){const m=imgs[i%imgs.length];shots.push(grab(m,m.width,m.height,false))}
+  await eject();
+ }catch(err){reset();alert('One of those files could not be read. Try JPG or PNG photos.')}
+ lock(false);
+};
+$('save').onclick=()=>print.toBlob(b=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mochi-booth.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
+$('again').onclick=()=>{reset();scrollTo({top:0,behavior:'smooth'})};
+</script>
+</body></html>
